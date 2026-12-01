@@ -17,30 +17,30 @@
         ],
         "python_version": "3.11.18",
         "platform": "Linux",
-        "run_timestamp_utc": "2026-11-28T05:02:46.619414+00:00",
+        "run_timestamp_utc": "2026-12-01T07:49:45.450253+00:00",
         "hmm_engine": "GaussianHMM",
         "hmm_is_real": true
     },
-    "timestamp": "2026-11-28T05:02:46.619370Z",
+    "timestamp": "2026-12-01T07:49:45.450213Z",
     "version": "NIIN Analytics",
-    "z_score": 2.213,
-    "z_score_raw": 1.1085,
+    "z_score": 1.9319,
+    "z_score_raw": 0.6669,
     "risk_status": "RISK_OFF",
     "confidence": {
         "level": "HIGH",
-        "knn_score": 0.8681,
-        "hmm_state": 1,
-        "hmm_label": "TRANSITION",
+        "knn_score": 0.8646,
+        "hmm_state": 2,
+        "hmm_label": "SYSTEMIC_STRESS",
         "hmm_type": "GaussianHMM",
         "hmm_state_probabilities": [
             0.0,
-            1.0,
-            0.0
+            0.0,
+            1.0
         ],
         "hmm_transition_prob_7d": [
-            0.2087,
-            0.7287,
-            0.0626
+            0.0706,
+            0.0952,
+            0.8342
         ],
         "hmm_state_labels": [
             "LOW_VOLATILITY",
@@ -49,66 +49,66 @@
         ],
         "inference_method": "forward_filtered",
         "posterior_max": 1.0,
-        "state_flip_rate": 0.0245,
-        "mean_run_length_days": 40.74,
+        "state_flip_rate": 0.6732,
+        "mean_run_length_days": 1.49,
         "startprob": [
+            1.0,
             0.0,
-            0.0,
-            1.0
+            0.0
         ],
         "transmat_diagonal": [
-            0.9637,
-            0.9542,
-            0.9832
+            0.002,
+            0.0153,
+            0.9731
         ]
     },
     "metrics": {
-        "global_z_score_ewm": 2.213,
-        "global_z_score_raw": 1.1085,
-        "vix_level": 23.81,
-        "spx": 7297.49,
-        "vix_mean": 19.7255,
-        "vix_std": 8.6187,
-        "hmm_state": 1,
+        "global_z_score_ewm": 1.9319,
+        "global_z_score_raw": 0.6669,
+        "vix_level": 21.96,
+        "spx": 7344.73,
+        "vix_mean": 19.7259,
+        "vix_std": 8.6179,
+        "hmm_state": 2,
         "hmm_is_real": true,
-        "knn_confidence": 0.8681,
+        "knn_confidence": 0.8646,
         "regime": "BAJISTA",
-        "sma_200": 7368.15
+        "sma_200": 7370.69
     },
     "system_drivers": [
         {
             "name": "Volatility",
             "status": "HIGH",
-            "intensity": 0.6
+            "intensity": 0.55
         },
         {
             "name": "System Stress (EWM)",
             "status": "ELEVATED",
-            "intensity": 0.74
+            "intensity": 0.64
         },
         {
             "name": "KNN Analog Confidence",
             "status": "HIGH",
-            "intensity": 0.87
+            "intensity": 0.86
         }
     ],
     "action_node": {
         "type": "SYSTEM_SIGNAL_V5",
         "message": "REDUCIR EXPOSICIÓN. RIESGO SISTÉMICO ALTO.",
         "allocation": {
-            "cash": 0.7388,
-            "risk": 0.2612,
-            "base_cash": 0.856,
+            "cash": 0.6852,
+            "risk": 0.3148,
+            "base_cash": 0.7464,
             "hmm_premium": 0.0,
             "knn_weight": 1.0,
-            "voltarget_cash_vol": 0.6216,
+            "voltarget_cash_vol": 0.624,
             "voltarget_weight": 0.5,
             "allocation_method": "sigmoid_v5.3_voltarget_blend",
             "decomposition": {
                 "terms": [
                     {
                         "name": "base_cash",
-                        "value": 0.856,
+                        "value": 0.7464,
                         "op": "=",
                         "active": true,
                         "detail": "regime=BAJISTA"
@@ -129,13 +129,13 @@
                     },
                     {
                         "name": "voltarget_blend",
-                        "value": 0.6216,
+                        "value": 0.624,
                         "op": "blend(w=0.50)",
                         "active": true,
                         "detail": "enabled_blend"
                     }
                 ],
-                "result": 0.7388,
+                "result": 0.6852,
                 "formula": "clip((1-vt_weight)*(base_cash*knn_weight+hmm_premium) + vt_weight*cash_vol, 0, cash_clip_max)",
                 "reconstructible_from_feed": true
             }
@@ -144,32 +144,98 @@
     },
     "analog_intelligence": [
         {
-            "date": "2023-11-09",
-            "distance_mahal": 6.9561,
-            "distance_corr": 0.3476,
-            "distance_combined": 0.3908,
+            "date": "2023-11-10",
+            "distance_mahal": 6.2082,
+            "distance_corr": 0.3801,
+            "distance_combined": 0.3853,
             "reference": "Post-Inflation Normalization",
             "market_behavior": "Rate Plateau / Equity Re-rating",
             "analog_returns": {
-                "spx_base": 4347.35,
-                "retorno_30d": 9.19,
-                "retorno_60d": 14.06,
-                "retorno_90d": 17.71,
-                "max_drawdown_intermedio": 1.48,
+                "spx_base": 4415.24,
+                "retorno_30d": 7.69,
+                "retorno_60d": 11.95,
+                "retorno_90d": 16.63,
+                "max_drawdown_intermedio": -0.08,
                 "tendencia_post": "RALLY",
                 "nota": "Retornos calculados sobre dataset certificado SHA-256. Sesiones hábiles."
             },
             "narrativa": {
-                "contexto_historico": "El 9 de noviembre de 2023 el mercado operaba bajo una fase de normalización post-inflación, con la política de tasas en plateau y expectativas de re-valoración de acciones.",
-                "evolucion_posterior": "En los 30 días siguientes el SPX subió 9.19 %, a los 60 días acumuló 14.06 % y a los 90 días alcanzó 17.71 %, consolidando un rally sostenido.",
-                "leccion_actual": "El análogo muestra que un plateau de tasas puede desencadenar un impulso alcista prolongado, evidenciando que la dinámica bajista previa puede revertirse en un horizonte de tres meses."
+                "contexto_historico": "El 10 de noviembre de 2023 el mercado mostraba una estabilización de los tipos de interés tras la fase de desinflación, con expectativas de revaloración de acciones.",
+                "evolucion_posterior": "En los 30 días siguientes el SPX subió 7.69 %, a los 60 días 11.95 % y a los 90 días 16.63 %, confirmando un rally sostenido.",
+                "leccion_actual": "El análogo muestra que una meseta de tipos desencadenó una revaloración bursátil que se materializó en un rally prolongado."
+            }
+        },
+        {
+            "date": "2025-08-19",
+            "distance_mahal": 8.1017,
+            "distance_corr": 0.3393,
+            "distance_combined": 0.4245,
+            "reference": "Market Friction Analog",
+            "market_behavior": "Statistical Anomaly Detection",
+            "analog_returns": {
+                "spx_base": 6411.37,
+                "retorno_30d": 4.32,
+                "retorno_60d": 6.79,
+                "retorno_90d": 7.77,
+                "max_drawdown_intermedio": -0.64,
+                "tendencia_post": "ALCISTA",
+                "nota": "Retornos calculados sobre dataset certificado SHA-256. Sesiones hábiles."
+            },
+            "narrativa": {
+                "contexto_historico": "En agosto de 2025, los mercados operaban bajo expectativas de recortes de tipos tras la desaceleración del crecimiento y la publicación de datos de inflación por debajo del objetivo.",
+                "evolucion_posterior": "En los 90 días posteriores, el SPX acumuló un retorno del 7.77%, con incrementos de 4.32% a los 30 días y 6.79% a los 60, consolidando una fase alcista.",
+                "leccion_actual": "El análogo evidencia que una anomalía estadística en un régimen bajista puede preceder a una reversión sostenida, con la presión de venta disipándose y el impulso alcista reactivándose."
+            }
+        },
+        {
+            "date": "2019-10-10",
+            "distance_mahal": 6.3206,
+            "distance_corr": 0.4712,
+            "distance_combined": 0.4344,
+            "reference": "Market Friction Analog",
+            "market_behavior": "Statistical Anomaly Detection",
+            "analog_returns": {
+                "spx_base": 2938.13,
+                "retorno_30d": 5.63,
+                "retorno_60d": 10.1,
+                "retorno_90d": 15.04,
+                "max_drawdown_intermedio": 0.95,
+                "tendencia_post": "RALLY",
+                "nota": "Retornos calculados sobre dataset certificado SHA-256. Sesiones hábiles."
+            },
+            "narrativa": {
+                "contexto_historico": "El 10 de octubre de 2019 el mercado mostraba señales de presión tras la desaceleración del crecimiento global y la incertidumbre por la guerra comercial EE UU-China.",
+                "evolucion_posterior": "En los 90 días siguientes el SPX acumuló retornos reales de 5.63 % a 30 sesiones, 10.1 % a 60 sesiones y 15.04 % a 90 sesiones, evidenciando un rally sostenido.",
+                "leccion_actual": "El análogo ilustra que una anomalía estadística en un entorno bajista puede preceder a una reversión alcista prolongada, con el índice recuperándose y manteniendo impulso durante al menos tres meses."
+            }
+        },
+        {
+            "date": "2025-10-21",
+            "distance_mahal": 8.0793,
+            "distance_corr": 0.412,
+            "distance_combined": 0.4602,
+            "reference": "Market Friction Analog",
+            "market_behavior": "Statistical Anomaly Detection",
+            "analog_returns": {
+                "spx_base": 6735.35,
+                "retorno_30d": 1.4,
+                "retorno_60d": 2.84,
+                "retorno_90d": 3.13,
+                "max_drawdown_intermedio": -2.92,
+                "tendencia_post": "LATERAL",
+                "nota": "Retornos calculados sobre dataset certificado SHA-256. Sesiones hábiles."
+            },
+            "narrativa": {
+                "contexto_historico": "El 21-oct-2025 el SPX operaba bajo presión por la última ronda de alzas de tipos de la Fed, tensiones geopolíticas en Asia, volatilidad elevada.",
+                "evolucion_posterior": "En los 90 días siguientes el índice acumuló +1.4 % a 30 días, +2.84 % a 60 días y +3.13 % a 90 días, estabilizándose en un rango lateral.",
+                "leccion_actual": "El análogo muestra que una anomalía estadística precede a una fase de consolidación limitada, lo que indica una posible pausa del mercado antes de un movimiento sostenido."
             }
         },
         {
             "date": "2007-11-30",
-            "distance_mahal": 8.1792,
-            "distance_corr": 0.3137,
-            "distance_combined": 0.412,
+            "distance_mahal": 7.9607,
+            "distance_corr": 0.4555,
+            "distance_combined": 0.4782,
             "reference": "Pre-Crisis Liquidity Stress",
             "market_behavior": "Credit Market Stress / Subprime Onset",
             "analog_returns": {
@@ -182,141 +248,75 @@
                 "nota": "Retornos calculados sobre dataset certificado SHA-256. Sesiones hábiles."
             },
             "narrativa": {
-                "contexto_historico": "El 30-noviembre-2007 el mercado mostraba creciente tensión en los créditos y los primeros indicios de la crisis de subprime, con volatilidad elevada y deterioro de la liquidez.",
-                "evolucion_posterior": "En los 30 días siguientes el SPX cayó 4,38 %, alcanzó una pérdida de 7,38 % a los 60 días y se mantuvo alrededor de -7,33 % a los 90 días, evidenciando una corrección prolongada.",
-                "leccion_actual": "El análogo ilustra que una presión crediticia inicial puede desencadenar una corrección sostenida del índice, con recuperación tardía tras la estabilización del entorno de liquidez."
-            }
-        },
-        {
-            "date": "2010-02-19",
-            "distance_mahal": 7.7839,
-            "distance_corr": 0.3905,
-            "distance_combined": 0.438,
-            "reference": "Flash Crash / Sovereign Stress",
-            "market_behavior": "Volatility Spike / EU Contagion Risk",
-            "analog_returns": {
-                "spx_base": 1109.17,
-                "retorno_30d": 6.21,
-                "retorno_60d": 2.39,
-                "retorno_90d": -2.92,
-                "max_drawdown_intermedio": -5.29,
-                "tendencia_post": "LATERAL",
-                "nota": "Retornos calculados sobre dataset certificado SHA-256. Sesiones hábiles."
-            },
-            "narrativa": {
-                "contexto_historico": "19 feb 2010, mercados globales bajo presión por crisis soberana europea y volatilidad extrema tras el flash crash de EE UU.",
-                "evolucion_posterior": "SPX +30 sesiones +6.21 %, +60 sesiones +2.39 %, +90 sesiones -2.92 %; tendencia posterior lateral.",
-                "leccion_actual": "Pico de volatilidad y riesgo contagioso generó impulso inicial, corrección y consolidación lateral, disipando presión bajista sin establecer tendencia clara."
-            }
-        },
-        {
-            "date": "2008-09-11",
-            "distance_mahal": 7.4912,
-            "distance_corr": 0.4105,
-            "distance_combined": 0.4389,
-            "reference": "Pre-Lehman Financial Stress",
-            "market_behavior": "Bear Stearns Collapse / Liquidity Crisis",
-            "analog_returns": {
-                "spx_base": 1249.05,
-                "retorno_30d": -27.3,
-                "retorno_60d": -32.33,
-                "retorno_90d": -31.94,
-                "max_drawdown_intermedio": -39.76,
-                "tendencia_post": "CRISIS",
-                "nota": "Retornos calculados sobre dataset certificado SHA-256. Sesiones hábiles."
-            },
-            "narrativa": {
-                "contexto_historico": "11-sep-2008, colapso de Bear Stearns desencadenó crisis de liquidez y temor generalizado en los mercados.",
-                "evolucion_posterior": "En 30 días el SPX cayó 27.3 %, a 60 días -32.33 % y a 90 días -31.94 %, reflejando una caída sostenida y consolidación de la crisis.",
-                "leccion_actual": "El análogo muestra que bajo presión de liquidez el índice puede experimentar una caída prolongada sin recuperación inmediata, indicando que la fase bajista actual podría extenderse."
-            }
-        },
-        {
-            "date": "2025-08-20",
-            "distance_mahal": 8.6984,
-            "distance_corr": 0.3423,
-            "distance_combined": 0.4424,
-            "reference": "Market Friction Analog",
-            "market_behavior": "Statistical Anomaly Detection",
-            "analog_returns": {
-                "spx_base": 6395.78,
-                "retorno_30d": 4.93,
-                "retorno_60d": 7.12,
-                "retorno_90d": 8.38,
-                "max_drawdown_intermedio": -0.4,
-                "tendencia_post": "ALCISTA",
-                "nota": "Retornos calculados sobre dataset certificado SHA-256. Sesiones hábiles."
-            },
-            "narrativa": {
-                "contexto_historico": "El 20 de agosto de 2025, los mercados operaban bajo presión por la expectativa de nuevos ajustes de política monetaria tras datos inflacionarios superiores al objetivo.",
-                "evolucion_posterior": "En los 90 días posteriores, el SPX acumuló retornos reales de 4.93 % a 30 sesiones, 7.12 % a 60 y 8.38 % a 90, evidenciando una recuperación sostenida.",
-                "leccion_actual": "El análogo muestra que una anomalía estadística en un entorno bajista puede preceder a un impulso alcista prolongado, indicando que la presión de venta se disipó y el índice retomó tendencia positiva."
+                "contexto_historico": "El 30-noviembre-2007 el mercado mostraba creciente estrés crediticio y los primeros indicios de la crisis de subprime, con tensiones de liquidez en los mercados financieros.",
+                "evolucion_posterior": "En los 90 días posteriores el SPX registró -4,38 % a 30 sesiones, -7,38 % a 60 sesiones y -7,33 % a 90 sesiones, evidenciando una corrección pronunciada.",
+                "leccion_actual": "El análogo muestra que un estrés crediticio agudo puede generar una corrección sostenida del índice durante varios meses, con pérdida de impulso tras la caída inicial."
             }
         }
     ],
     "historical_context": {
         "analog_dates": [
             {
-                "date": "2023-11-09",
-                "distance_mahal": 6.9561,
-                "distance_corr": 0.3476,
-                "distance_combined": 0.3908,
+                "date": "2023-11-10",
+                "distance_mahal": 6.2082,
+                "distance_corr": 0.3801,
+                "distance_combined": 0.3853,
                 "reference": "Post-Inflation Normalization",
                 "market_behavior": "Rate Plateau / Equity Re-rating"
             },
             {
-                "date": "2007-11-30",
-                "distance_mahal": 8.1792,
-                "distance_corr": 0.3137,
-                "distance_combined": 0.412,
-                "reference": "Pre-Crisis Liquidity Stress",
-                "market_behavior": "Credit Market Stress / Subprime Onset"
-            },
-            {
-                "date": "2010-02-19",
-                "distance_mahal": 7.7839,
-                "distance_corr": 0.3905,
-                "distance_combined": 0.438,
-                "reference": "Flash Crash / Sovereign Stress",
-                "market_behavior": "Volatility Spike / EU Contagion Risk"
-            },
-            {
-                "date": "2008-09-11",
-                "distance_mahal": 7.4912,
-                "distance_corr": 0.4105,
-                "distance_combined": 0.4389,
-                "reference": "Pre-Lehman Financial Stress",
-                "market_behavior": "Bear Stearns Collapse / Liquidity Crisis"
-            },
-            {
-                "date": "2025-08-20",
-                "distance_mahal": 8.6984,
-                "distance_corr": 0.3423,
-                "distance_combined": 0.4424,
+                "date": "2025-08-19",
+                "distance_mahal": 8.1017,
+                "distance_corr": 0.3393,
+                "distance_combined": 0.4245,
                 "reference": "Market Friction Analog",
                 "market_behavior": "Statistical Anomaly Detection"
+            },
+            {
+                "date": "2019-10-10",
+                "distance_mahal": 6.3206,
+                "distance_corr": 0.4712,
+                "distance_combined": 0.4344,
+                "reference": "Market Friction Analog",
+                "market_behavior": "Statistical Anomaly Detection"
+            },
+            {
+                "date": "2025-10-21",
+                "distance_mahal": 8.0793,
+                "distance_corr": 0.412,
+                "distance_combined": 0.4602,
+                "reference": "Market Friction Analog",
+                "market_behavior": "Statistical Anomaly Detection"
+            },
+            {
+                "date": "2007-11-30",
+                "distance_mahal": 7.9607,
+                "distance_corr": 0.4555,
+                "distance_combined": 0.4782,
+                "reference": "Pre-Crisis Liquidity Stress",
+                "market_behavior": "Credit Market Stress / Subprime Onset"
             }
         ],
-        "knn_confidence": 0.8681,
+        "knn_confidence": 0.8646,
         "distance_metric": "Mahalanobis+Correlation_50/50",
         "pca_components": 15,
         "exclusion_window": 180
     },
     "dictamen_cuantitativo": {
-        "REGIMEN_ACTUAL": "Modelo HMM indica estado TRANSITION. Volatilidad moderada. Flujo de capital intermitente. Tendencia de mercado incierta. Riesgo de cambio de régimen.",
-        "ESTRES_SISTEMICO": "Z-Score EWM 2.213σ. VIX 23.81. Señal de presión alcista. Riesgo de cola elevado. Precaución requerida.",
-        "CONTEXTO_HISTORICO": "Analogía 2023-11-09 muestra rally post-inflación. Analogía 2007-11-30 refleja estrés de liquidez pre-crisis. Analogía 2010-02-19 captura flash crash con corrección lateral. Analogía 2008-09-11 evidencia crisis Lehman. Analogía 2025-08-20 indica fricción de mercado alcista.",
-        "CONFIANZA_KNN": "Distancia Mahalanobis media 7.82. Confianza KNN 0.868. Calidad de análogos alta.",
+        "REGIMEN_ACTUAL": "Estado HMM: SYSTEMIC_STRESS. VIX 21.96. Z-Score 1.93σ. Flujo de capital neto negativo. Régimen de alta volatilidad.",
+        "ESTRES_SISTEMICO": "Z-Score EWM 1.93σ. VIX 21.96. Riesgo de cola elevado. Presión de liquidez observable. Señal de alerta sistémica.",
+        "CONTEXTO_HISTORICO": "Cinco análogos identificados. Tres con retornos alcistas, uno lateral, uno corrección pre-crisis. Distancias Mahalanobis entre 6.2 y 8.1. Rallies presentan 30d 1.4-7.7% y 90d 3.1-16.6%. Corrección 2007 muestra -4.38% / -7.33%.",
+        "CONFIANZA_KNN": "Confianza KNN 0.865. Distancia media Mahalanobis 7.3. Calidad alta.",
         "DICTAMEN_OPERATIVO": "REDUCIR EXPOSICIÓN. RIESGO SISTÉMICO ALTO.",
-        "SINTESIS_ESTRATEGICA": "Regímen en transición, volatilidad moderada y flujo de capital volátil demandan ajuste de posición. Z-Score y VIX confirman presión alcista y riesgo de cola significativo. Análogos históricos revelan escenarios de rally, corrección y crisis, reforzando la necesidad de cautela. Confianza KNN alta respalda la validez de los patrones identificados. Acción recomendada: reducir exposición, preservar liquidez, monitorizar cambios de régimen."
+        "SINTESIS_ESTRATEGICA": "El modelo HMM indica estrés sistémico; el Z-Score supera 1.9σ y el VIX se mantiene en niveles de volatilidad elevada. Los análogos históricos revelan mayoría de rallies, pero la presencia de una corrección pre-crisis eleva la probabilidad de retroceso significativo. La confianza KNN de 0.865 respalda la similitud estructural de los escenarios. La exposición debe reducirse inmediatamente, preservando liquidez y evitando posiciones netas largas. Se recomienda reequilibrio agresivo hacia activos de bajo beta y cobertura de volatilidad."
     },
-    "deep_analysis": "Regímen en transición, volatilidad moderada y flujo de capital volátil demandan ajuste de posición. Z-Score y VIX confirman presión alcista y riesgo de cola significativo. Análogos históricos revelan escenarios de rally, corrección y crisis, reforzando la necesidad de cautela. Confianza KNN alta respalda la validez de los patrones identificados. Acción recomendada: reducir exposición, preservar liquidez, monitorizar cambios de régimen.",
+    "deep_analysis": "El modelo HMM indica estrés sistémico; el Z-Score supera 1.9σ y el VIX se mantiene en niveles de volatilidad elevada. Los análogos históricos revelan mayoría de rallies, pero la presencia de una corrección pre-crisis eleva la probabilidad de retroceso significativo. La confianza KNN de 0.865 respalda la similitud estructural de los escenarios. La exposición debe reducirse inmediatamente, preservando liquidez y evitando posiciones netas largas. Se recomienda reequilibrio agresivo hacia activos de bajo beta y cobertura de volatilidad.",
     "matriz": [
         {
             "id": "ENERGIA",
             "nombre": "Petróleo WTI",
             "ticker": "CL=F",
-            "precio": 83.08,
+            "precio": 82.4,
             "limite_dinamico": 87.295,
             "percentil": 75,
             "estado": "NOMINAL",
@@ -327,7 +327,7 @@
             "id": "DIVISA",
             "nombre": "Dólar Index",
             "ticker": "DX-Y.NYB",
-            "precio": 104.01,
+            "precio": 104.39,
             "limite_dinamico": 104.72,
             "percentil": 75,
             "estado": "NOMINAL",
@@ -338,7 +338,7 @@
             "id": "TIPOS",
             "nombre": "Bono USA 10Y",
             "ticker": "^TNX",
-            "precio": 4.936,
+            "precio": 4.923,
             "limite_dinamico": 4.472,
             "percentil": 80,
             "estado": "CRÍTICO",
@@ -349,8 +349,8 @@
             "id": "MATERIAS",
             "nombre": "Oro",
             "ticker": "GC=F",
-            "precio": 3639.6001,
-            "limite_dinamico": 3619.125,
+            "precio": 3665.8,
+            "limite_dinamico": 3637.2,
             "percentil": 75,
             "estado": "CRÍTICO",
             "inverse": false,
@@ -378,28 +378,28 @@
         },
         {
             "sector": "Tecnología",
-            "score": 84.6,
+            "score": 84.8,
             "nivel": "MEDIO",
             "impacto": "Sensibilidad a tipos y capital.",
             "accion": "Optimización de estructura."
         },
         {
             "sector": "Consumo Discrecional",
-            "score": 61.4,
+            "score": 62.1,
             "nivel": "MEDIO",
             "impacto": "Sensibilidad a crédito y precios.",
             "accion": "Ajuste de márgenes."
         },
         {
             "sector": "Minería / Materias P.",
-            "score": 54.2,
+            "score": 55.7,
             "nivel": "MEDIO",
             "impacto": "Ciclo de commodities.",
             "accion": "Ajuste de producción."
         },
         {
             "sector": "Banca / Financiero",
-            "score": 43.4,
+            "score": 43.5,
             "nivel": "MEDIO",
             "impacto": "Margen de interés + crédito.",
             "accion": "Monitorización de mora."
@@ -413,7 +413,7 @@
         },
         {
             "sector": "Retail Importador",
-            "score": 22.9,
+            "score": 24.1,
             "nivel": "MEDIO",
             "impacto": "Dependencia del dólar.",
             "accion": "Cobertura de divisa."
@@ -433,36 +433,36 @@
             "accion": "Optimización de rutas."
         }
     ],
-    "orden_corporativa": "ALERTA OPERATIVA - KNN CONFIDENCE: 0.868 | HMM: TRANSITION | ASIGNACIÓN: 74% CASH.",
+    "orden_corporativa": "ALERTA OPERATIVA - KNN CONFIDENCE: 0.865 | HMM: SYSTEMIC_STRESS | ASIGNACIÓN: 69% CASH.",
     "informe": {
-        "PULSO_SISTEMICO": "Los mercados presentan una contracción del Z-Score EWM a 2.213σ, descenso de 0.245σ respecto al día anterior. El petróleo WTI se mantiene dentro del rango nominal, mientras que el dólar index se sitúa ligeramente bajo su umbral p75. Los bonos USA 10Y y el oro superan sus umbrales críticos, señalando presión de precios y volatilidad elevada. La alerta operativa prescribe una asignación del 74% del portafolio a efectivo.",
+        "PULSO_SISTEMICO": "Mercado bajo tensión elevada. Z-Score EWM descendió a 1.932σ, por debajo del umbral de alerta. Bono USA 10Y (4.923) supera el umbral p80 (4.472) y Oro (3665.8) supera el p75 (3637.2); ambos se catalogan como críticos. WTI y Dollar Index se mantienen nominales pero bajo sus respectivos p75. Orden operativa activa: asignación del 69% a efectivo bajo alerta de estrés sistémico con confianza KNN 86.5%.",
         "ANALISIS_IA": {
-            "dinamica_z_score": "El Z-Score EWM descendió de 2.458σ a 2.213σ, reflejando una reducción del riesgo estructural sin revertir la tendencia de tensión.",
-            "umbrales_dinamicos": "Bonos USA 10Y (4.936) supera el umbral p80 (4.472) y oro (3639.60) supera el umbral p75 (3619.125), ambos catalogados como críticos; petróleo WTI (83.08) y dólar index (104.01) permanecen dentro de sus rangos nominales.",
-            "conclusion_fortaleza": "NIIN Analytics mantiene la consistencia operativa bajo condiciones de estrés estructural, validando la capacidad de detección temprana y respuesta táctica.",
-            "evolucion_cfo_fase_1": "En T-1 el Z-Score era 2.458σ; en T se registra 2.213σ, delta -0.245σ, indicando una disminución del riesgo percibido mientras el momentum apunta a una tendencia a la baja.",
-            "evolucion_cfo_fase_2": "La asignación del 74% a efectivo refuerza la liquidez inmediata, reduce la exposición a los activos críticos y protege el flujo de caja frente a posibles deterioros de precios en bonos y oro.",
-            "resumen_ejecutivo": "NIIN Analytics demuestra robustez frente a la gestión de activos bajo estrés estructural, garantizando la preservación de capital y la disponibilidad de recursos de tesorería.",
-            "racional_completo": "Comparado con T-1, la reducción del Z-Score y el descenso del momentum confirman una mitigación parcial del riesgo, sin eliminar la exposición a los sectores críticos. La estrategia de alta asignación a efectivo responde a los umbrales críticos detectados, alineando la política de tesorería con la necesidad de preservar la solvencia bajo condiciones de tensión prolongada."
+            "dinamica_z_score": "El Z-Score EWM redujo 0.281σ respecto a T-1 (2.213σ → 1.932σ). La tendencia negativa confirma disminución de la resiliencia del sistema.",
+            "umbrales_dinamicos": "WTI (82.4) y Dollar Index (104.39) se sitúan por debajo de sus p75, manteniendo condición nominal. Bono USA 10Y (4.923) supera el p80 (4.472) y Oro (3665.8) supera el p75 (3637.2); ambos alcanzan estado crítico, activando alertas de presión de mercado.",
+            "conclusion_fortaleza": "NIIN Analytics mantiene consistencia operativa; detección de estrés sistémico coincide con indicadores críticos y la alta confianza del modelo KNN respalda la señal de alerta.",
+            "evolucion_cfo_fase_1": "En T-1 la exposición de riesgo se encontraba en 2.213σ; en T la exposición descendió a 1.932σ, delta -0.281σ, con momentum a la baja, consolidando la banda de tensión elevada.",
+            "evolucion_cfo_fase_2": "Asignación del 69% a efectivo incrementa la liquidez inmediata pero reduce la generación de ingresos por inversión. Se anticipa presión sobre el flujo de caja operativo y necesidad de reforzar reservas de tesorería.",
+            "resumen_ejecutivo": "NIIN Analytics demuestra robustez frente a la gestión de activos bajo condiciones de estrés; la alerta operativa y la asignación de efectivo proporcionan una respuesta inmediata y controlada.",
+            "racional_completo": "Comparado T-1 con T, la caída del Z-Score y la superación de umbrales críticos en bonos y oro indican deterioro de la estabilidad financiera. La respuesta de NIIN Analytics, basada en evidencia de indicadores, prescribe aumento de liquidez y vigilancia estrecha, alineando la estrategia de tesorería con la necesidad de mitigar exposición bajo la banda de tensión elevada."
         },
-        "SENAL_NIIN": "ESTRÉS ESTRUCTURAL"
+        "SENAL_NIIN": "TENSIÓN ELEVADA"
     },
     "auditoria_mercado": {
-        "fecha_t_minus_1": "2026-11-27",
-        "z_score_prev": 2.4584,
-        "delta_z": -0.2454,
+        "fecha_t_minus_1": "2026-11-28",
+        "z_score_prev": 2.213,
+        "delta_z": -0.2811,
         "cambios_exposicion": [
             {
                 "s": "Minería / Materias P.",
-                "d": 32.0
+                "d": 1.5
             },
             {
-                "s": "Banca / Financiero",
-                "d": 2.5
+                "s": "Retail Importador",
+                "d": 1.2
             },
             {
-                "s": "Aerolíneas",
-                "d": -1.6
+                "s": "Consumo Discrecional",
+                "d": 0.7
             }
         ],
         "momentum": "riesgo_a_la_baja"
@@ -2082,9 +2082,9 @@
             }
         },
         "narrativa": {
-            "resumen": "En 111 sesiones evaluadas, el overlay registra un exceso de -2,54 % respecto al índice, con una caída máxima de +0,67 puntos porcentuales. La tasa de acierto direccional es del 48,6 % y la función distintiva del sistema podrá cuantificarse una vez se disponga de sesiones RISK_OFF evaluables.",
-            "analisis_fallos": "El criterio de acierto direccional exige estar defensivo en cada día bajista, penalizando la gestión de riesgo correcta; un sistema que evite una crisis pero pierda algunos rebotes alcanzaría aproximadamente el 50 % de aciertos. Las 57 sesiones no acertadas corresponden a días con retorno negativo del SPX mientras el modelo mantenía exposición RISK_ON, de modo que cualquier jornada bajista en un régimen de baja volatilidad se contabiliza como fallo. Esta métrica refleja la direccionalidad diaria del mercado, no la capacidad predictiva del modelo, y está limitada por la proporción de días alcistas del propio mercado.",
-            "valoracion": "El track record actual refleja el desempeño del sistema exclusivamente en un régimen de baja volatilidad y exposición plena, que difiere del escenario para el cual fue concebido. La función distintiva de reducir exposición ante estrés sistémico aún no ha sido probada en vivo; hasta la primera sesión defensiva, el registro documenta consistencia operativa, no capacidad discriminante.",
+            "resumen": "En 111 sesiones evaluadas, el overlay registra un exceso de -2.54 % respecto al índice, con una caída máxima de +0.67 puntos porcentuales. La tasa de acierto direccional se sitúa en 48.6 %. La función distintiva del sistema podrá cuantificarse una vez se disponga de sesiones RISK_OFF evaluables.",
+            "analisis_fallos": "El criterio de acierto direccional exige estar defensivo en cada día bajista, penalizando la gestión de riesgo correcta; un sistema que evite una crisis pero pierda algunos rebotes alcanzaría aproximadamente el 50 %. Las 57 sesiones no acertadas corresponden a días de retorno negativo del SPX mientras el sistema mantenía exposición (postura RISK_ON), y en un régimen de baja volatilidad cualquier día bajista se contabiliza como fallo. Esta métrica refleja la direccionalidad diaria del mercado, no la capacidad predictiva del modelo, y está limitada por la tasa base de días alcistas del propio mercado.",
+            "valoracion": "El track record vigente refleja el comportamiento del sistema en un único régimen (baja volatilidad, exposición plena), distinto del escenario para el que fue diseñado. Su función distintiva -reducir exposición ante estrés sistémico- permanecerá sin evaluación en vivo hasta la primera sesión defensiva. Mientras tanto, el registro documenta consistencia operativa, no capacidad discriminante.",
             "datos_brutos": {
                 "vix_medio_aciertos": 17.72,
                 "vix_medio_fallos": 17.0,
@@ -2098,7 +2098,7 @@
         "cagr": "8.08%",
         "max_dd": "-48.60%",
         "sharpe": "0.574",
-        "total_aum": 2858835918.0,
+        "total_aum": 2864661782.0,
         "period": "2007-09-25 → 2026-06-09",
         "sessions": 4864,
         "cagr_vs_benchmark": "8.83%",
@@ -2109,22 +2109,22 @@
     "portfolio_breakdown": [
         {
             "name": "Equity L/S",
-            "value": 15.7,
+            "value": 18.9,
             "color": "#8b5cf6"
         },
         {
             "name": "Global Macro",
-            "value": 6.5,
+            "value": 7.9,
             "color": "#dc2626"
         },
         {
             "name": "Volatility",
-            "value": 3.9,
+            "value": 4.7,
             "color": "#6366f1"
         },
         {
             "name": "Cash",
-            "value": 73.9,
+            "value": 68.5,
             "color": "#10b981"
         }
     ],
@@ -6203,10 +6203,6 @@
             "risk": 18.58
         },
         {
-            "date": "2026-07-27",
-            "risk": 18.67
-        },
-        {
             "date": "2026-07-28",
             "risk": 18.21
         },
@@ -6561,16 +6557,20 @@
         {
             "date": "2026-11-27",
             "risk": 23.81
+        },
+        {
+            "date": "2026-11-30",
+            "risk": 21.96
         }
     ],
     "risk_position": {
         "window_19y": {
-            "z_score": 0.503,
-            "percentile": 79
+            "z_score": 0.282,
+            "percentile": 73
         },
         "window_90d": {
-            "z_score": 1.16,
-            "percentile": 85
+            "z_score": 0.724,
+            "percentile": 82
         }
     },
     "macro_signal_divergence": {
@@ -6582,28 +6582,27 @@
         "alerts_total": 4
     },
     "hmm_allocation_breakdown": {
-        "signal_cash": 0.856,
+        "signal_cash": 0.7464,
         "hmm_premium": 0.0,
-        "total_cash": 0.7388,
+        "total_cash": 0.6852,
         "knn_weight": 1.0
     },
     "z_score_context": {
-        "z_score_ewm": 2.213,
-        "z_score_raw": 1.1085,
-        "vix_mean_historical": 19.7255,
-        "vix_std_historical": 8.6187,
+        "z_score_ewm": 1.9319,
+        "z_score_raw": 0.6669,
+        "vix_mean_historical": 19.7259,
+        "vix_std_historical": 8.6179,
         "z_score_interpretation": "ESTRES"
     },
     "analog_quality": {
         "n_analogs": 5,
-        "mean_distance": 0.4244,
-        "knn_confidence": 0.8681,
+        "mean_distance": 0.4365,
+        "knn_confidence": 0.8646,
         "cluster_warning": false,
-        "temporal_diversity": 5,
+        "temporal_diversity": 4,
         "years_represented": [
             "2007",
-            "2008",
-            "2010",
+            "2019",
             "2023",
             "2025"
         ]
@@ -6659,6 +6658,6 @@
             "^N225",
             "^TYX"
         ],
-        "sessions": 5176
+        "sessions": 5177
     }
 }
